@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shri Ganesh Enterprises (SGE) – Structural Steel Design, Fabrication Detailing & EPC specialists in Meerut, India. Founded by Sandeep Tyagi." />
+  <meta name="keywords" content="structural steel design, fabrication detailing, Tekla Structures, STAAD.Pro, EPC, Jal Jeevan Mission, Meerut" />
+  <title>Shri Ganesh Enterprises (SGE) | Structural Engineering Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ═══════════════════════════════════════════
+       DESIGN TOKENS
+    ═══════════════════════════════════════════ */
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #E8C96B;
+      --gold-dim:    rgba(201,168,76,0.18);
+      --black:       #0A0A0A;
+      --off-black:   #121212;
+      --charcoal:    #1C1C1C;
+      --panel:       #161616;
+      --steel:       #6B7280;
+      --steel-light: #9CA3AF;
+      --white:       #F5F5F0;
+      --white-dim:   rgba(245,245,240,0.08);
+      --border:      rgba(201,168,76,0.22);
+
+      /* translucent section tones — let the global construction
+         background show through while keeping full readability */
+      --black-t:     rgba(10,10,10,0.86);
+      --off-black-t: rgba(18,18,18,0.86);
+      --panel-t:     rgba(22,22,22,0.90);
+      --charcoal-t:  rgba(28,28,28,0.90);
+
+      --ff-display: 'Cormorant Garamond', serif;
+      --ff-body:    'Inter', sans-serif;
+      --ff-ui:      'Space Grotesk', sans-serif;
+
+      --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+      --ease-in-out:   cubic-bezier(0.4,0,0.2,1);
+
+      --max-w: 1280px;
+      --section-py: clamp(80px,10vw,140px);
+    }
+
+    /* ═══════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; font-size:16px; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--ff-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      position: relative;
+    }
+    /* ═══════════════════════════════════════════
+       GLOBAL CINEMATIC CONSTRUCTION BACKGROUND
+       Fixed steel-structure / crane backdrop with a
+       dark gold-black overlay for readability, visible
+       behind every section throughout the site.
+    ═══════════════════════════════════════════ */
+    body::before {
+      content:'';
+      position:fixed; inset:0; z-index:-2;
+      background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=2400&q=80&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    body::after {
+      content:'';
+      position:fixed; inset:0; z-index:-1;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 0%, rgba(201,168,76,0.05), transparent 65%),
+        linear-gradient(180deg, rgba(10,10,10,0.90) 0%, rgba(10,10,10,0.82) 30%, rgba(10,10,10,0.88) 70%, rgba(10,10,10,0.94) 100%);
+    }
+    @media (max-width: 900px) {
+      /* background-attachment:fixed is unreliable on mobile browsers */
+      body::before { background-attachment: scroll; }
+    }
+    img { max-width:100%; display:block; }
+    a { text-decoration:none; color:inherit; }
+    ul { list-style:none; }
+
+    /* ═══════════════════════════════════════════
+       LOADER
+    ═══════════════════════════════════════════ */
+    #loader {
+      position: fixed; inset:0; z-index:9999;
+      background: var(--black);
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      gap:24px;
+      transition: opacity .6s var(--ease-out-expo), transform .6s var(--ease-out-expo);
+    }
+    #loader.hidden { opacity:0; pointer-events:none; transform: scale(1.04); }
+    .loader-logo {
+      font-family: var(--ff-display);
+      font-size:clamp(28px,4vw,44px);
+      font-weight:600;
+      letter-spacing:.06em;
+      color: var(--gold);
+    }
+    .loader-bar-wrap {
+      width:200px; height:2px;
+      background: var(--white-dim);
+      border-radius:2px; overflow:hidden;
+    }
+    .loader-bar {
+      height:100%; width:0;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius:2px;
+      animation: loadBar 1.6s var(--ease-out-expo) forwards;
+    }
+    @keyframes loadBar { to { width:100%; } }
+
+    /* ═══════════════════════════════════════════
+       SCROLL TO TOP
+    ═══════════════════════════════════════════ */
+    #scrollTop {
+      position:fixed; bottom:32px; right:32px; z-index:800;
+      width:46px; height:46px;
+      background: var(--gold);
+      color: var(--black);
+      border:none; border-radius:50%; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      font-size:18px;
+      opacity:0; transform:translateY(16px);
+      transition: opacity .3s, transform .3s, background .2s;
+    }
+    #scrollTop.show { opacity:1; transform:translateY(0); }
+    #scrollTop:hover { background: var(--gold-light); }
+
+    /* ═══════════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════════ */
+    #nav {
+      position:fixed; top:0; left:0; right:0; z-index:700;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 clamp(20px,5vw,60px);
+      height:76px;
+      transition: background .4s, box-shadow .4s, height .4s;
+    }
+    #nav.scrolled {
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--border);
+      height:64px;
+    }
+    .nav-logo {
+      display:flex; align-items:center; gap:12px;
+    }
+    .nav-logo-mark {
+      width:40px; height:40px;
+      border:1.5px solid var(--gold);
+      border-radius:6px;
+      display:flex; align-items:center; justify-content:center;
+      font-family: var(--ff-display);
+      font-size:18px; font-weight:700;
+      color: var(--gold);
+    }
+    .nav-logo-text { display:flex; flex-direction:column; }
+    .nav-logo-text strong {
+      font-family: var(--ff-ui);
+      font-size:15px; font-weight:700;
+      letter-spacing:.04em;
+      color: var(--white);
+    }
+    .nav-logo-text span {
+      font-size:10px; letter-spacing:.16em;
+      color: var(--gold); text-transform:uppercase;
+    }
+    .nav-links {
+      display:flex; align-items:center; gap:36px;
+    }
+    .nav-links a {
+      font-family: var(--ff-ui);
+      font-size:13px; font-weight:500;
+      letter-spacing:.08em; text-transform:uppercase;
+      color: var(--steel-light);
+      transition: color .2s;
+      position:relative;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px;
+      background: var(--gold);
+      transition: width .3s var(--ease-out-expo);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width:100%; }
+    .nav-cta {
+      background: transparent !important;
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important;
+      padding:8px 22px !important;
+      border-radius:4px !important;
+    }
+    .nav-cta:hover { background:var(--gold) !important; color:var(--black) !important; }
+    .nav-cta::after { display:none !important; }
+    .hamburger {
+      display:none; flex-direction:column; gap:5px;
+      cursor:pointer; padding:6px; background:none; border:none;
+    }
+    .hamburger span {
+      display:block; width:24px; height:1.5px;
+      background: var(--white);
+      transition: transform .3s, opacity .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu {
+      display:none; position:fixed;
+      top:64px; left:0; right:0;
+      background: rgba(12,12,12,0.97);
+      backdrop-filter:blur(24px);
+      flex-direction:column; gap:0;
+      border-bottom:1px solid var(--border);
+      overflow:hidden; max-height:0;
+      transition: max-height .4s var(--ease-out-expo);
+    }
+    .mobile-menu.open { max-height:500px; }
+    .mobile-menu a {
+      display:block; padding:18px 32px;
+      font-family:var(--ff-ui); font-size:14px;
+      font-weight:500; letter-spacing:.08em;
+      text-transform:uppercase; color:var(--steel-light);
+      border-bottom:1px solid var(--white-dim);
+      transition:color .2s, background .2s;
+    }
+    .mobile-menu a:hover { color:var(--gold); background:var(--white-dim); }
+
+    /* ═══════════════════════════════════════════
+       UTILITY
+    ═══════════════════════════════════════════ */
+    .container { max-width:var(--max-w); margin:0 auto; padding:0 clamp(20px,5vw,60px); }
+    .section { padding: var(--section-py) 0; }
+    .section-tag {
+      display:inline-flex; align-items:center; gap:10px;
+      font-family:var(--ff-ui); font-size:11px;
+      font-weight:600; letter-spacing:.2em;
+      text-transform:uppercase; color:var(--gold);
+      margin-bottom:20px;
+    }
+    .section-tag::before {
+      content:''; display:block; width:32px; height:1px; background:var(--gold);
+    }
+    .section-title {
+      font-family:var(--ff-display);
+      font-size:clamp(36px,5vw,64px);
+      font-weight:600; line-height:1.1;
+      color:var(--white);
+    }
+    .section-title em { font-style:italic; color:var(--gold); }
+    .section-sub {
+      font-size:16px; color:var(--steel-light);
+      line-height:1.8; max-width:600px;
+      margin-top:20px;
+    }
+    .gold-line {
+      width:60px; height:2px;
+      background: linear-gradient(90deg,var(--gold),transparent);
+      margin:28px 0;
+    }
+    /* reveal animation */
+    .reveal {
+      opacity:0; transform:translateY(40px);
+      transition: opacity .8s var(--ease-out-expo), transform .8s var(--ease-out-expo);
+    }
+    .reveal.in { opacity:1; transform:translateY(0); }
+    .reveal-left { opacity:0; transform:translateX(-40px); transition: opacity .8s var(--ease-out-expo), transform .8s var(--ease-out-expo); }
+    .reveal-left.in { opacity:1; transform:translateX(0); }
+    .reveal-right { opacity:0; transform:translateX(40px); transition: opacity .8s var(--ease-out-expo), transform .8s var(--ease-out-expo); }
+    .reveal-right.in { opacity:1; transform:translateX(0); }
+    .delay-1 { transition-delay:.1s; }
+    .delay-2 { transition-delay:.2s; }
+    .delay-3 { transition-delay:.3s; }
+    .delay-4 { transition-delay:.4s; }
+    .delay-5 { transition-delay:.5s; }
+
+    /* Buttons */
+    .btn {
+      display:inline-flex; align-items:center; gap:10px;
+      font-family:var(--ff-ui); font-size:13px;
+      font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+      padding:14px 32px; border-radius:4px;
+      cursor:pointer; border:none;
+      transition: all .3s var(--ease-out-expo);
+      white-space:nowrap;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform:translateY(-2px);
+      box-shadow: 0 12px 32px rgba(201,168,76,.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(245,245,240,.3);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform:translateY(-2px);
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════ */
+    #hero {
+      position:relative; height:100vh; min-height:680px;
+      display:flex; align-items:center;
+      overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute; inset:0; z-index:0;
+      background-image:
+        linear-gradient(to right, rgba(10,10,10,0.92) 40%, rgba(10,10,10,0.55) 100%),
+        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1800&q=80&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center right;
+    }
+    /* animated grid */
+    .hero-grid {
+      position:absolute; inset:0; z-index:0;
+      background-image:
+        linear-gradient(rgba(201,168,76,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,.04) 1px, transparent 1px);
+      background-size:80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%);
+      animation: gridShift 20s linear infinite;
+    }
+    @keyframes gridShift {
+      from { background-position:0 0; }
+      to   { background-position:80px 80px; }
+    }
+    /* animated engineering lines */
+    .hero-lines {
+      position:absolute; right:0; top:0;
+      width:55%; height:100%; z-index:1;
+      overflow:hidden;
+    }
+    .hero-lines svg { width:100%; height:100%; opacity:.18; }
+    .hero-content {
+      position:relative; z-index:2;
+      max-width: var(--max-w); margin:0 auto;
+      padding:0 clamp(20px,5vw,60px);
+      padding-top:80px;
+    }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:12px;
+      font-family:var(--ff-ui); font-size:11px;
+      font-weight:600; letter-spacing:.22em;
+      text-transform:uppercase; color:var(--gold);
+      margin-bottom:28px;
+      opacity:0; animation: fadeUp .8s .3s var(--ease-out-expo) forwards;
+    }
+    .hero-eyebrow-line { width:48px; height:1px; background:var(--gold); }
+    .hero-h1 {
+      font-family:var(--ff-display);
+      font-size:clamp(44px,7vw,96px);
+      font-weight:600; line-height:1.0;
+      color:var(--white);
+      opacity:0; animation: fadeUp .9s .45s var(--ease-out-expo) forwards;
+    }
+    .hero-h1 em { font-style:italic; color:var(--gold); }
+    .hero-h1 .block { display:block; }
+    .hero-sub {
+      font-size:clamp(15px,1.5vw,18px);
+      color:var(--steel-light); max-width:560px;
+      line-height:1.8; margin-top:28px;
+      opacity:0; animation: fadeUp .9s .6s var(--ease-out-expo) forwards;
+    }
+    .hero-actions {
+      display:flex; flex-wrap:wrap; gap:16px;
+      margin-top:44px;
+      opacity:0; animation: fadeUp .9s .75s var(--ease-out-expo) forwards;
+    }
+    .hero-badges {
+      display:flex; flex-wrap:wrap; gap:20px;
+      margin-top:60px;
+      opacity:0; animation: fadeUp .9s .9s var(--ease-out-expo) forwards;
+    }
+    .hero-badge {
+      display:flex; align-items:center; gap:10px;
+      font-family:var(--ff-ui); font-size:12px;
+      color:var(--steel-light);
+    }
+    .hero-badge i { color:var(--gold); font-size:14px; }
+    .hero-scroll {
+      position:absolute; bottom:40px; left:50%;
+      transform:translateX(-50%);
+      z-index:2;
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+    }
+    .hero-scroll span {
+      font-family:var(--ff-ui); font-size:10px;
+      letter-spacing:.2em; text-transform:uppercase;
+      color:var(--steel);
+    }
+    .scroll-line {
+      width:1px; height:52px;
+      background: linear-gradient(var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity:.4; transform:scaleY(1); }
+      50%      { opacity:1; transform:scaleY(.8); }
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ═══════════════════════════════════════════
+       STATS BAND
+    ═══════════════════════════════════════════ */
+    #stats {
+      background: var(--panel-t);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      padding:60px 0;
+    }
+    .stats-grid {
+      display:grid;
+      grid-template-columns: repeat(4,1fr);
+      gap:0;
+    }
+    .stat-item {
+      padding:32px 40px;
+      border-right:1px solid var(--border);
+      text-align:center;
+    }
+    .stat-item:last-child { border-right:none; }
+    .stat-num {
+      font-family:var(--ff-display);
+      font-size:clamp(40px,5vw,64px);
+      font-weight:700; line-height:1;
+      color:var(--gold);
+    }
+    .stat-unit {
+      font-family:var(--ff-display);
+      font-size:clamp(24px,3vw,40px);
+      color:var(--gold);
+    }
+    .stat-label {
+      font-family:var(--ff-ui);
+      font-size:12px; font-weight:500;
+      letter-spacing:.14em; text-transform:uppercase;
+      color:var(--steel); margin-top:10px;
+    }
+
+    /* ═══════════════════════════════════════════
+       ABOUT STRIP
+    ═══════════════════════════════════════════ */
+    #about-strip {
+      padding: var(--section-py) 0;
+      background: var(--off-black-t);
+    }
+    .about-strip-inner {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:80px; align-items:center;
+    }
+    .about-img-wrap {
+      position:relative;
+    }
+    .about-img-placeholder {
+      width:100%; aspect-ratio:4/5;
+      background: var(--charcoal);
+      border:1px solid var(--border);
+      border-radius:4px;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      gap:16px;
+      color:var(--steel);
+    }
+    .about-img-placeholder i { font-size:48px; color:var(--gold-dim); }
+    .about-img-placeholder span { font-size:13px; letter-spacing:.1em; }
+    .about-badge-float {
+      position:absolute; bottom:-24px; right:-24px;
+      background: var(--gold);
+      color:var(--black);
+      padding:20px 24px; border-radius:4px;
+      text-align:center;
+    }
+    .about-badge-float strong {
+      display:block;
+      font-family:var(--ff-display);
+      font-size:32px; font-weight:700; line-height:1;
+    }
+    .about-badge-float span {
+      font-family:var(--ff-ui);
+      font-size:10px; font-weight:600;
+      letter-spacing:.12em; text-transform:uppercase;
+    }
+    .about-text { }
+    .about-quote {
+      font-family:var(--ff-display);
+      font-size:clamp(20px,2.5vw,28px);
+      font-weight:400; font-style:italic;
+      color:var(--white); line-height:1.5;
+      margin-top:28px;
+      padding-left:24px;
+      border-left:2px solid var(--gold);
+    }
+
+    /* ═══════════════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════════════ */
+    #services { background: var(--black-t); }
+    .services-header {
+      display:flex; justify-content:space-between; align-items:flex-end;
+      margin-bottom:64px;
+    }
+    .services-grid {
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:2px;
+    }
+    .service-card {
+      background: var(--panel);
+      padding:48px 40px;
+      border:1px solid transparent;
+      position:relative; overflow:hidden;
+      cursor:pointer;
+      transition: border-color .3s, background .3s;
+    }
+    .service-card::before {
+      content:'';
+      position:absolute; bottom:0; left:0; right:0;
+      height:2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform:scaleX(0); transform-origin:left;
+      transition: transform .4s var(--ease-out-expo);
+    }
+    .service-card:hover { border-color:var(--border); background:var(--charcoal); }
+    .service-card:hover::before { transform:scaleX(1); }
+    .service-icon {
+      width:56px; height:56px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:22px; color:var(--gold);
+      margin-bottom:28px;
+      transition: background .3s, border-color .3s;
+    }
+    .service-card:hover .service-icon { background:var(--gold-dim); border-color:var(--gold); }
+    .service-card h3 {
+      font-family:var(--ff-ui);
+      font-size:17px; font-weight:600;
+      color:var(--white); margin-bottom:14px;
+    }
+    .service-card p {
+      font-size:14px; color:var(--steel-light);
+      line-height:1.75;
+    }
+    .service-arrow {
+      position:absolute; top:48px; right:40px;
+      font-size:20px; color:var(--steel);
+      transform:rotate(-45deg);
+      transition: color .3s, transform .3s;
+    }
+    .service-card:hover .service-arrow { color:var(--gold); transform:rotate(0deg); }
+
+    /* ═══════════════════════════════════════════
+       TECHNOLOGY
+    ═══════════════════════════════════════════ */
+    #technology {
+      background: var(--off-black);
+      position: relative;
+    }
+    #technology::before {
+      content:'';
+      position:absolute; inset:0; z-index:0;
+      background-image:
+        linear-gradient(rgba(18,18,18,0.93) 0%, rgba(18,18,18,0.90) 100%),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=80&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center top;
+    }
+    #technology .container { position:relative; z-index:1; }
+    .tech-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:32px; margin-top:60px;
+    }
+    .tech-card {
+      background: var(--panel);
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:56px 40px;
+      text-align:center;
+      position:relative; overflow:hidden;
+      transition: transform .3s var(--ease-out-expo), box-shadow .3s;
+    }
+    .tech-card::after {
+      content:'';
+      position:absolute; inset:0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, var(--gold-dim), transparent 70%);
+      opacity:0; transition: opacity .4s;
+    }
+    .tech-card:hover { transform:translateY(-8px); box-shadow:0 32px 64px rgba(0,0,0,.5); }
+    .tech-card:hover::after { opacity:1; }
+    .tech-icon-wrap {
+      width:88px; height:88px;
+      background: var(--gold-dim);
+      border:1px solid var(--gold);
+      border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      margin:0 auto 28px;
+      font-size:32px; color:var(--gold);
+      position:relative; z-index:1;
+    }
+    .tech-card h3 {
+      font-family:var(--ff-display);
+      font-size:clamp(22px,2.5vw,28px);
+      font-weight:600; color:var(--white);
+      margin-bottom:16px;
+      position:relative; z-index:1;
+    }
+    .tech-card p {
+      font-size:14px; color:var(--steel-light);
+      line-height:1.8; position:relative; z-index:1;
+    }
+
+    /* ═══════════════════════════════════════════
+       WHY CHOOSE US
+    ═══════════════════════════════════════════ */
+    #why {
+      background: var(--black);
+      position: relative;
+    }
+    #why::before {
+      content:'';
+      position:absolute; inset:0; z-index:0;
+      background-image:
+        linear-gradient(rgba(10,10,10,0.88) 0%, rgba(10,10,10,0.95) 100%),
+        url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1800&q=80&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    #why .container { position:relative; z-index:1; }
+    .why-grid {
+      display:grid; grid-template-columns:repeat(4,1fr);
+      gap:2px; margin-top:60px;
+    }
+    .why-item {
+      padding:40px 32px;
+      background: var(--panel);
+      border-top:1px solid transparent;
+      transition: background .3s, border-color .3s;
+    }
+    .why-item:hover { background:var(--charcoal); border-color:var(--gold); }
+    .why-num {
+      font-family:var(--ff-display);
+      font-size:52px; font-weight:300;
+      color:var(--border);
+      line-height:1; margin-bottom:20px;
+      transition:color .3s;
+    }
+    .why-item:hover .why-num { color:var(--gold); }
+    .why-item h4 {
+      font-family:var(--ff-ui);
+      font-size:15px; font-weight:600;
+      color:var(--white); margin-bottom:12px;
+    }
+    .why-item p { font-size:13px; color:var(--steel-light); line-height:1.75; }
+
+    /* ═══════════════════════════════════════════
+       PROJECTS
+    ═══════════════════════════════════════════ */
+    #projects { background: var(--off-black-t); }
+    .project-filters {
+      display:flex; flex-wrap:wrap; gap:12px;
+      margin-top:40px; margin-bottom:48px;
+    }
+    .filter-btn {
+      font-family:var(--ff-ui); font-size:12px;
+      font-weight:600; letter-spacing:.1em;
+      text-transform:uppercase;
+      padding:9px 22px; border-radius:3px;
+      border:1px solid rgba(255,255,255,.14);
+      background:transparent; color:var(--steel-light);
+      cursor:pointer;
+      transition: all .2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background:var(--gold); color:var(--black);
+      border-color:var(--gold);
+    }
+    .projects-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+    .project-card {
+      background:var(--panel);
+      border-radius:6px; overflow:hidden;
+      border:1px solid transparent;
+      transition: border-color .3s, transform .3s;
+    }
+    .project-card:hover { border-color:var(--border); transform:translateY(-4px); }
+    .project-img {
+      width:100%; aspect-ratio:16/10;
+      background: var(--charcoal);
+      display:flex; align-items:center; justify-content:center;
+      position:relative; overflow:hidden;
+    }
+    .project-img-overlay {
+      position:absolute; inset:0;
+      background: linear-gradient(180deg,transparent 40%,rgba(0,0,0,.85));
+    }
+    .project-cat {
+      position:absolute; top:16px; left:16px;
+      font-family:var(--ff-ui); font-size:10px;
+      font-weight:700; letter-spacing:.16em;
+      text-transform:uppercase;
+      background: var(--gold);
+      color:var(--black); padding:4px 12px;
+      border-radius:2px;
+    }
+    .project-img-icon { color:var(--steel); font-size:40px; }
+    .project-info { padding:24px; }
+    .project-info h4 {
+      font-family:var(--ff-ui);
+      font-size:16px; font-weight:600;
+      color:var(--white); margin-bottom:8px;
+    }
+    .project-info p { font-size:13px; color:var(--steel-light); }
+
+    /* ═══════════════════════════════════════════
+       ENGINEERING DRAWINGS
+    ═══════════════════════════════════════════ */
+    #drawings { background: var(--black-t); position: relative; }
+    .drawings-grid {
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:32px;
+      margin-top:56px;
+    }
+    .drawing-card {
+      background: var(--panel);
+      border:1px solid var(--border);
+      border-radius:8px;
+      overflow:hidden;
+      transition: transform .4s var(--ease-out-expo), border-color .4s, box-shadow .4s;
+    }
+    .drawing-card:hover {
+      transform:translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 28px 60px rgba(0,0,0,.55);
+    }
+    .drawing-frame {
+      position:relative;
+      width:100%; aspect-ratio:4/3;
+      background:#F3F1EA;
+      padding:14px;
+      overflow:hidden;
+    }
+    .drawing-frame img {
+      width:100%; height:100%;
+      object-fit:contain; object-position:center;
+      transition: transform .6s var(--ease-out-expo);
+    }
+    .drawing-card:hover .drawing-frame img { transform:scale(1.045); }
+    .drawing-frame::after {
+      content:'';
+      position:absolute; inset:0;
+      border:1px solid rgba(10,10,10,.12);
+      pointer-events:none;
+    }
+    .drawing-overlay {
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      background: rgba(10,10,10,0);
+      opacity:0;
+      transition: opacity .4s, background .4s;
+    }
+    .drawing-card:hover .drawing-overlay {
+      opacity:1;
+      background: rgba(10,10,10,.35);
+    }
+    .drawing-overlay span {
+      display:inline-flex; align-items:center; gap:8px;
+      font-family:var(--ff-ui); font-size:11px;
+      font-weight:600; letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--black);
+      background: var(--gold);
+      padding:10px 20px; border-radius:3px;
+      transform:translateY(10px);
+      transition: transform .4s var(--ease-out-expo);
+    }
+    .drawing-card:hover .drawing-overlay span { transform:translateY(0); }
+    .drawing-tag {
+      position:absolute; top:14px; left:14px;
+      font-family:var(--ff-ui); font-size:10px;
+      font-weight:700; letter-spacing:.14em;
+      text-transform:uppercase;
+      background: var(--black);
+      color:var(--gold);
+      border:1px solid var(--gold);
+      padding:4px 11px; border-radius:2px;
+      z-index:1;
+    }
+    .drawing-info { padding:26px 28px; }
+    .drawing-info h4 {
+      font-family:var(--ff-ui);
+      font-size:16px; font-weight:600;
+      color:var(--white); margin-bottom:8px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .drawing-info h4 i { color:var(--gold); font-size:14px; }
+    .drawing-info p { font-size:13px; color:var(--steel-light); line-height:1.75; }
+    @media (max-width:768px) {
+      .drawings-grid { grid-template-columns:1fr; }
+    }
+
+
+    #founder { background:var(--black-t); }
+    .founder-inner {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:80px; align-items:center;
+    }
+    .founder-text { }
+    .founder-name {
+      font-family:var(--ff-display);
+      font-size:clamp(36px,4vw,56px);
+      font-weight:600; color:var(--white);
+      margin-top:16px;
+    }
+    .founder-title {
+      font-family:var(--ff-ui);
+      font-size:13px; font-weight:500;
+      letter-spacing:.14em; text-transform:uppercase;
+      color:var(--gold); margin-top:12px;
+    }
+    .founder-bio {
+      font-size:15px; color:var(--steel-light);
+      line-height:1.85; margin-top:28px;
+    }
+    .founder-specialties {
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top:32px;
+    }
+    .specialty-tag {
+      font-family:var(--ff-ui); font-size:11px;
+      font-weight:600; letter-spacing:.1em;
+      text-transform:uppercase;
+      padding:7px 16px; border-radius:3px;
+      border:1px solid var(--border);
+      color:var(--steel-light);
+    }
+    .founder-photo-wrap {
+      position:relative;
+    }
+    .founder-photo {
+      width:100%; aspect-ratio:3/4;
+      background: var(--charcoal);
+      border:1px solid var(--border);
+      border-radius:4px;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      gap:16px; color:var(--steel);
+      overflow:hidden;
+    }
+    .founder-photo i { font-size:56px; color:var(--gold-dim); }
+    .founder-photo span { font-size:13px; letter-spacing:.1em; }
+    .founder-accent {
+      position:absolute; top:-20px; right:-20px;
+      width:180px; height:180px;
+      border:1px solid var(--border);
+      border-radius:4px; z-index:-1;
+    }
+
+    /* ═══════════════════════════════════════════
+       TESTIMONIALS (PLACEHOLDER)
+    ═══════════════════════════════════════════ */
+    #testimonials { background:var(--off-black-t); }
+    .testimonials-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:24px; margin-top:60px;
+    }
+    .testimonial-card {
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:6px;
+      padding:40px 36px;
+      position:relative;
+    }
+    .testimonial-card::before {
+      content:'"';
+      position:absolute; top:20px; right:28px;
+      font-family:var(--ff-display);
+      font-size:80px; color:var(--gold-dim);
+      line-height:1;
+    }
+    .testimonial-stars {
+      display:flex; gap:4px; margin-bottom:20px;
+      color:var(--gold); font-size:14px;
+    }
+    .testimonial-text {
+      font-size:15px; font-style:italic;
+      color:var(--steel-light); line-height:1.8;
+    }
+    .testimonial-author {
+      display:flex; align-items:center; gap:14px;
+      margin-top:28px; padding-top:20px;
+      border-top:1px solid var(--white-dim);
+    }
+    .testimonial-avatar {
+      width:44px; height:44px; border-radius:50%;
+      background:var(--charcoal);
+      border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center;
+      font-size:18px; color:var(--steel);
+    }
+    .testimonial-name {
+      font-family:var(--ff-ui); font-size:14px;
+      font-weight:600; color:var(--white);
+    }
+    .testimonial-co {
+      font-size:12px; color:var(--steel);
+    }
+
+    /* ═══════════════════════════════════════════
+       FAQ
+    ═══════════════════════════════════════════ */
+    #faq { background:var(--black-t); }
+    .faq-wrap {
+      max-width:800px; margin:60px auto 0;
+    }
+    .faq-item {
+      border-bottom:1px solid var(--border);
+    }
+    .faq-q {
+      width:100%; padding:24px 0;
+      display:flex; justify-content:space-between; align-items:center;
+      background:none; border:none; cursor:pointer;
+      font-family:var(--ff-ui); font-size:16px;
+      font-weight:500; color:var(--white);
+      text-align:left; gap:16px;
+    }
+    .faq-q i {
+      color:var(--gold); font-size:16px;
+      flex-shrink:0;
+      transition: transform .3s;
+    }
+    .faq-item.open .faq-q i { transform:rotate(180deg); }
+    .faq-a {
+      max-height:0; overflow:hidden;
+      transition: max-height .4s var(--ease-out-expo), padding .3s;
+      font-size:14px; color:var(--steel-light); line-height:1.8;
+    }
+    .faq-item.open .faq-a {
+      max-height:300px;
+      padding-bottom:24px;
+    }
+
+    /* ═══════════════════════════════════════════
+       CLIENTS BAND (PLACEHOLDER)
+    ═══════════════════════════════════════════ */
+    #clients {
+      background:var(--panel);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      padding:60px 0;
+    }
+    .clients-label {
+      text-align:center;
+      font-family:var(--ff-ui); font-size:11px;
+      font-weight:600; letter-spacing:.2em;
+      text-transform:uppercase; color:var(--steel);
+      margin-bottom:40px;
+    }
+    .clients-row {
+      display:flex; flex-wrap:wrap; justify-content:center;
+      gap:32px 48px;
+    }
+    .client-logo-ph {
+      width:120px; height:44px;
+      background:var(--charcoal);
+      border:1px dashed var(--border);
+      border-radius:4px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:10px; color:var(--steel);
+      letter-spacing:.1em;
+    }
+
+    /* ═══════════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════════ */
+    #contact { background:var(--off-black-t); }
+    .contact-inner {
+      display:grid; grid-template-columns:1fr 1.2fr;
+      gap:80px; align-items:start;
+    }
+    .contact-info h2 {
+      font-family:var(--ff-display);
+      font-size:clamp(36px,4.5vw,56px);
+      font-weight:600; color:var(--white);
+      margin-bottom:24px;
+    }
+    .contact-info h2 em { color:var(--gold); font-style:italic; }
+    .contact-info p {
+      font-size:15px; color:var(--steel-light); line-height:1.8;
+    }
+    .contact-items { margin-top:40px; display:flex; flex-direction:column; gap:24px; }
+    .contact-item {
+      display:flex; gap:20px; align-items:flex-start;
+    }
+    .contact-item-icon {
+      width:44px; height:44px; flex-shrink:0;
+      background:var(--gold-dim); border:1px solid var(--gold);
+      border-radius:6px;
+      display:flex; align-items:center; justify-content:center;
+      color:var(--gold); font-size:16px;
+    }
+    .contact-item-text { }
+    .contact-item-label {
+      font-family:var(--ff-ui); font-size:11px;
+      font-weight:600; letter-spacing:.16em;
+      text-transform:uppercase; color:var(--steel);
+      margin-bottom:4px;
+    }
+    .contact-item-val {
+      font-size:15px; color:var(--white);
+      font-weight:400;
+    }
+    .contact-actions {
+      display:flex; flex-wrap:wrap; gap:12px;
+      margin-top:40px;
+    }
+    .map-placeholder {
+      width:100%; height:200px;
+      background:var(--charcoal);
+      border:1px dashed var(--border);
+      border-radius:4px;
+      display:flex; align-items:center; justify-content:center;
+      gap:12px; color:var(--steel);
+      font-size:14px; margin-top:32px;
+    }
+    .contact-form { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:48px 40px; }
+    .form-title {
+      font-family:var(--ff-ui); font-size:18px;
+      font-weight:600; color:var(--white);
+      margin-bottom:32px;
+    }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .form-group { margin-bottom:20px; display:flex; flex-direction:column; gap:8px; }
+    .form-group label {
+      font-family:var(--ff-ui); font-size:11px;
+      font-weight:600; letter-spacing:.14em;
+      text-transform:uppercase; color:var(--steel-light);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background:var(--charcoal); border:1px solid var(--border);
+      border-radius:4px; padding:14px 18px;
+      font-family:var(--ff-body); font-size:14px;
+      color:var(--white); outline:none;
+      transition:border-color .2s;
+      width:100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color:var(--gold); }
+    .form-group textarea { resize:vertical; min-height:120px; }
+    .form-group select option { background:var(--charcoal); }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    #footer {
+      background:var(--off-black-t);
+      border-top:1px solid var(--border);
+    }
+    .footer-main {
+      display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr;
+      gap:48px; padding:80px 0 60px;
+    }
+    .footer-brand p {
+      font-size:14px; color:var(--steel-light);
+      line-height:1.8; margin-top:20px;
+      max-width:280px;
+    }
+    .footer-social {
+      display:flex; gap:12px; margin-top:28px;
+    }
+    .social-btn {
+      width:38px; height:38px;
+      background:var(--charcoal); border:1px solid var(--border);
+      border-radius:6px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:15px; color:var(--steel-light);
+      transition:all .2s;
+      cursor:pointer;
+    }
+    .social-btn:hover { border-color:var(--gold); color:var(--gold); }
+    .footer-col h4 {
+      font-family:var(--ff-ui); font-size:12px;
+      font-weight:600; letter-spacing:.18em;
+      text-transform:uppercase; color:var(--gold);
+      margin-bottom:20px;
+    }
+    .footer-col ul { display:flex; flex-direction:column; gap:12px; }
+    .footer-col ul li a {
+      font-size:14px; color:var(--steel-light);
+      transition:color .2s;
+    }
+    .footer-col ul li a:hover { color:var(--white); }
+    .footer-bottom {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:24px 0;
+      border-top:1px solid var(--border);
+      font-size:13px; color:var(--steel);
+      flex-wrap:wrap; gap:12px;
+    }
+    .footer-bottom a { color:var(--gold); }
+
+    /* ═══════════════════════════════════════════
+       WHATSAPP FLOAT
+    ═══════════════════════════════════════════ */
+    .wa-float {
+      position:fixed; bottom:32px; left:32px; z-index:700;
+      width:52px; height:52px;
+      background:#25D366; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:24px; color:#fff;
+      box-shadow:0 4px 20px rgba(37,211,102,.4);
+      transition:transform .2s, box-shadow .2s;
+      cursor:pointer;
+    }
+    .wa-float:hover { transform:scale(1.08); box-shadow:0 8px 28px rgba(37,211,102,.5); }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (max-width:1100px) {
+      .stats-grid { grid-template-columns:repeat(2,1fr); }
+      .stat-item:nth-child(2) { border-right:none; }
+      .stat-item:nth-child(3) { border-right:1px solid var(--border); }
+      .stat-item:nth-child(3),.stat-item:nth-child(4) { border-top:1px solid var(--border); }
+      .services-grid { grid-template-columns:repeat(2,1fr); }
+      .why-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-main { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:900px) {
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .mobile-menu { display:flex; }
+      .about-strip-inner { grid-template-columns:1fr; gap:48px; }
+      .about-badge-float { bottom:-16px; right:16px; }
+      .founder-inner { grid-template-columns:1fr; gap:48px; }
+      .contact-inner { grid-template-columns:1fr; gap:48px; }
+      .tech-grid { grid-template-columns:1fr 1fr; }
+      .testimonials-grid { grid-template-columns:1fr 1fr; }
+      .projects-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:640px) {
+      .stats-grid { grid-template-columns:1fr 1fr; }
+      .stat-item:nth-child(2) { border-right:none; }
+      .stat-item:nth-child(3) { border-right:none; }
+      .stat-item:nth-child(4) { border-right:none; }
+      .stat-item { border-top:1px solid var(--border); }
+      .stat-item:nth-child(1),.stat-item:nth-child(2) { border-top:none; }
+      .stat-item:nth-child(1) { border-right:1px solid var(--border); }
+      .stat-item:nth-child(3) { border-right:1px solid var(--border); }
+      .services-grid { grid-template-columns:1fr; }
+      .tech-grid { grid-template-columns:1fr; }
+      .testimonials-grid { grid-template-columns:1fr; }
+      .projects-grid { grid-template-columns:1fr; }
+      .why-grid { grid-template-columns:1fr 1fr; }
+      .footer-main { grid-template-columns:1fr; gap:32px; }
+      .form-row { grid-template-columns:1fr; }
+      .services-header { flex-direction:column; gap:20px; align-items:flex-start; }
+      .contact-actions .btn { flex:1 1 140px; justify-content:center; }
+    }
+    @media (max-width:480px) {
+      .hero-actions { flex-direction:column; }
+      .hero-actions .btn { justify-content:center; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ LOADER ═══════════ -->
+<div id="loader">
+  <div class="loader-logo">SGE</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- ═══════════ SCROLL TO TOP ═══════════ -->
+<button id="scrollTop" aria-label="Back to top"><i class="fa fa-chevron-up"></i></button>
+
+<!-- ═══════════ WHATSAPP ═══════════ -->
+<a class="wa-float" href="https://wa.me/918532013242" target="_blank" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="nav" role="navigation">
+  <div class="nav-logo">
+    <div class="nav-logo-mark">SGE</div>
+    <div class="nav-logo-text">
+      <strong>Shri Ganesh Enterprises</strong>
+      <span>Structural Engineering</span>
+    </div>
+  </div>
+  <ul class="nav-links" role="list">
+    <li><a href="#about-strip">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#technology">Technology</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#founder">Team</a></li>
+    <li><a href="#contact" class="nav-cta btn">Get Quote</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about-strip" class="mobile-link">About</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#technology" class="mobile-link">Technology</a>
+  <a href="#projects" class="mobile-link">Projects</a>
+  <a href="#founder" class="mobile-link">Team</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-lines" aria-hidden="true">
+    <svg viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <!-- Structural frame lines -->
+      <line x1="100" y1="0" x2="100" y2="700" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="300" y1="0" x2="300" y2="700" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="500" y1="0" x2="500" y2="700" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="700" y1="0" x2="700" y2="700" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="0" y1="140" x2="700" y2="140" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="0" y1="280" x2="700" y2="280" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="0" y1="420" x2="700" y2="420" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="0" y1="560" x2="700" y2="560" stroke="#C9A84C" stroke-width="0.5"/>
+      <!-- Diagonal bracing -->
+      <line x1="100" y1="0" x2="300" y2="140" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="300" y1="0" x2="500" y2="140" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="500" y1="0" x2="700" y2="140" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="100" y1="140" x2="300" y2="280" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="300" y1="140" x2="500" y2="280" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="500" y1="140" x2="700" y2="280" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="100" y1="280" x2="300" y2="420" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="300" y1="280" x2="500" y2="420" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="100" y1="420" x2="300" y2="560" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="300" y1="420" x2="500" y2="560" stroke="#C9A84C" stroke-width="0.5"/>
+      <line x1="500" y1="420" x2="700" y2="560" stroke="#C9A84C" stroke-width="0.5"/>
+      <!-- Node points -->
+      <circle cx="100" cy="140" r="3" fill="#C9A84C"/>
+      <circle cx="300" cy="140" r="3" fill="#C9A84C"/>
+      <circle cx="500" cy="140" r="3" fill="#C9A84C"/>
+      <circle cx="100" cy="280" r="3" fill="#C9A84C"/>
+      <circle cx="300" cy="280" r="5" fill="#C9A84C"/>
+      <circle cx="500" cy="280" r="3" fill="#C9A84C"/>
+      <circle cx="100" cy="420" r="3" fill="#C9A84C"/>
+      <circle cx="300" cy="420" r="3" fill="#C9A84C"/>
+      <circle cx="500" cy="420" r="3" fill="#C9A84C"/>
+      <circle cx="300" cy="560" r="3" fill="#C9A84C"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-line"></span>
+      Established 2020 · Sardhana, Meerut
+    </div>
+    <h1 class="hero-h1">
+      <span class="block">Engineering</span>
+      <span class="block"><em>Steel</em> with</span>
+      <span class="block">Precision.</span>
+    </h1>
+    <p class="hero-sub">
+      India's trusted partner for structural steel design, fabrication detailing, and EPC execution — powered by Tekla Structures, Advance Steel &amp; STAAD.Pro.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-gold">
+        <i class="fa fa-paper-plane"></i> Get a Quote
+      </a>
+      <a href="#services" class="btn btn-outline">
+        <i class="fa fa-circle-dot"></i> Our Services
+      </a>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge"><i class="fa fa-check-circle"></i> IS Code Compliant</div>
+      <div class="hero-badge"><i class="fa fa-check-circle"></i> Tekla Certified Workflow</div>
+      <div class="hero-badge"><i class="fa fa-check-circle"></i> Jal Jeevan Mission Partner</div>
+      <div class="hero-badge"><i class="fa fa-check-circle"></i> EPC End-to-End Delivery</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════ STATS ═══════════ -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num"><span class="counter" data-target="5">0</span><span class="stat-unit">+</span></div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat-item reveal delay-1">
+        <div class="stat-num"><span class="counter" data-target="120">0</span><span class="stat-unit">+</span></div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="stat-item reveal delay-2">
+        <div class="stat-num"><span class="counter" data-target="50">0</span><span class="stat-unit">+</span></div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-item reveal delay-3">
+        <div class="stat-num"><span class="counter" data-target="98">0</span><span class="stat-unit">%</span></div>
+        <div class="stat-label">On-Time Delivery</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section id="about-strip">
+  <div class="container">
+    <div class="about-strip-inner">
+      <div class="about-img-wrap reveal-left">
+        <img
+          src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80&auto=format&fit=crop"
+          alt="Steel structure under construction"
+          style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;border:1px solid var(--border);"
+        />
+        <div class="about-badge-float">
+          <strong>2020</strong>
+          <span>Founded</span>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <div class="section-tag">Our Story</div>
+        <h2 class="section-title">Built on <em>precision</em>, driven by purpose.</h2>
+        <div class="gold-line"></div>
+        <p style="font-size:15px;color:var(--steel-light);line-height:1.85">
+          Shri Ganesh Enterprises (SGE) was founded in 2020 with a single conviction: that structural engineering in India deserves the same precision and accountability as the world's best firms. From a base in Sardhana, Meerut, we serve fabricators, developers, and government clients across the country.
+        </p>
+        <blockquote class="about-quote">
+          "Accurate drawings on the workshop floor save time, material, and lives."
+        </blockquote>
+        <div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:16px">
+          <div style="flex:1;min-width:140px;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:4px">
+            <div style="font-family:var(--ff-display);font-size:28px;color:var(--gold)">IS</div>
+            <div style="font-size:12px;color:var(--steel-light);margin-top:4px">Code Compliant Designs</div>
+          </div>
+          <div style="flex:1;min-width:140px;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:4px">
+            <div style="font-family:var(--ff-display);font-size:28px;color:var(--gold)">JJM</div>
+            <div style="font-size:12px;color:var(--steel-light);margin-top:4px">Mission Active Partner</div>
+          </div>
+          <div style="flex:1;min-width:140px;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:4px">
+            <div style="font-family:var(--ff-display);font-size:28px;color:var(--gold)">3D</div>
+            <div style="font-size:12px;color:var(--steel-light);margin-top:4px">Tekla & Advance Steel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SERVICES ═══════════ -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="section-tag reveal">What We Do</div>
+        <h2 class="section-title reveal delay-1">Our <em>Services</em></h2>
+      </div>
+      <a href="#contact" class="btn btn-outline reveal delay-2">Request a Service</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa fa-drafting-compass"></i></div>
+        <i class="fa fa-arrow-right service-arrow"></i>
+        <h3>Structural Steel Design</h3>
+        <p>Safe, optimized, IS-code-compliant steel structures designed using STAAD.Pro for industrial and commercial applications.</p>
+      </div>
+      <div class="service-card reveal delay-1">
+        <div class="service-icon"><i class="fa fa-layer-group"></i></div>
+        <i class="fa fa-arrow-right service-arrow"></i>
+        <h3>Fabrication Detailing</h3>
+        <p>Precise shop-ready fabrication drawings with 3D modeling accuracy, trusted on the workshop floor for zero-error fabrication.</p>
+      </div>
+      <div class="service-card reveal delay-2">
+        <div class="service-icon"><i class="fa fa-cubes"></i></div>
+        <i class="fa fa-arrow-right service-arrow"></i>
+        <h3>Concrete Structure Design</h3>
+        <p>Reinforced and pre-stressed concrete designs for foundations, slabs, beams, and columns — fully code-compliant.</p>
+      </div>
+      <div class="service-card reveal delay-3">
+        <div class="service-icon"><i class="fa fa-cube"></i></div>
+        <i class="fa fa-arrow-right service-arrow"></i>
+        <h3>Tekla Structures Modeling</h3>
+        <p>Comprehensive 3D BIM models in Tekla Structures for complex steel projects with full clash detection.</p>
+      </div>
+      <div class="service-card reveal delay-1">
+        <div class="service-icon"><i class="fa fa-vector-square"></i></div>
+        <i class="fa fa-arrow-right service-arrow"></i>
+        <h3>Advance Steel Modeling</h3>
+        <p>Autodesk Advance Steel 3D models and detailed shop drawings for rapid production-ready documentation.</p>
+      </div>
+      <div class="service-card reveal delay-2">
+        <div class="service-icon"><i class="fa fa-chart-line"></i></div>
+        <i class="fa fa-arrow-right service-arrow"></i>
+        <h3>STAAD.Pro Analysis</h3>
+        <p>Structural analysis and optimization using STAAD.Pro — verified loads, deflections, and member checks.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa fa-hard-hat"></i></div>
+        <i class="fa fa-arrow-right service-arrow"></i>
+        <h3>EPC Projects</h3>
+        <p>Engineering, Procurement & Construction with complete accountability from design through site completion.</p>
+      </div>
+      <div class="service-card reveal delay-1">
+        <div class="service-icon"><i class="fa fa-droplet"></i></div>
+        <i class="fa fa-arrow-right service-arrow"></i>
+        <h3>Jal Jeevan Mission</h3>
+        <p>Active contributor to India's JJM initiative — designing and executing clean drinking water infrastructure across UP.</p>
+      </div>
+      <div class="service-card reveal delay-2">
+        <div class="service-icon"><i class="fa fa-lightbulb"></i></div>
+        <i class="fa fa-arrow-right service-arrow"></i>
+        <h3>Engineering Consultancy</h3>
+        <p>Expert structural consultation for project reviews, feasibility studies, retrofitting assessments, and design audits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TECHNOLOGY ═══════════ -->
+<section id="technology" class="section">
+  <div class="container">
+    <div style="text-align:center;max-width:640px;margin:0 auto">
+      <div class="section-tag reveal" style="justify-content:center">Powered By</div>
+      <h2 class="section-title reveal delay-1" style="text-align:center">World-Class <em>Software</em></h2>
+      <p class="section-sub reveal delay-2" style="margin:20px auto 0">
+        We invest in the same professional-grade tools used by leading structural firms worldwide, so every deliverable meets the highest standard.
+      </p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card reveal">
+        <div class="tech-icon-wrap"><i class="fa fa-cube"></i></div>
+        <h3>Tekla Structures</h3>
+        <p>Industry-leading BIM software for detailed 3D modeling, fabrication, and construction management of steel structures with full interoperability.</p>
+      </div>
+      <div class="tech-card reveal delay-2">
+        <div class="tech-icon-wrap"><i class="fa fa-vector-square"></i></div>
+        <h3>Advance Steel</h3>
+        <p>Autodesk's specialist steel detailing tool — automated shop drawings, NC files, and BOQ generation for faster, error-free fabrication.</p>
+      </div>
+      <div class="tech-card reveal delay-4">
+        <div class="tech-icon-wrap"><i class="fa fa-chart-bar"></i></div>
+        <h3>STAAD.Pro</h3>
+        <p>Bentley's gold-standard structural analysis platform — static, dynamic, and seismic analysis of steel and concrete structures per IS codes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WHY CHOOSE US ═══════════ -->
+<section id="why" class="section">
+  <div class="container">
+    <div class="section-tag reveal">Why SGE</div>
+    <h2 class="section-title reveal delay-1">The SGE <em>Advantage</em></h2>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="why-num">01</div>
+        <h4>Engineering Excellence</h4>
+        <p>Every drawing and design is reviewed to the same standard as a top-tier international firm — no shortcuts, no guesswork.</p>
+      </div>
+      <div class="why-item reveal delay-1">
+        <div class="why-num">02</div>
+        <h4>Fabricator-Ready Accuracy</h4>
+        <p>Our shop drawings are trusted directly on the workshop floor — clear, dimensioned, and ready for immediate fabrication.</p>
+      </div>
+      <div class="why-item reveal delay-2">
+        <div class="why-num">03</div>
+        <h4>IS Code Compliance</h4>
+        <p>All designs strictly follow Indian Standard codes — IS 800, IS 456, IS 1893 — ensuring safety and regulatory approval.</p>
+      </div>
+      <div class="why-item reveal delay-3">
+        <div class="why-num">04</div>
+        <h4>On-Time Delivery</h4>
+        <p>98% on-time project delivery rate. We respect your schedules because we know that every delay has a downstream cost.</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-num">05</div>
+        <h4>Advanced Software</h4>
+        <p>Tekla Structures, Advance Steel, and STAAD.Pro — the exact same tools used by global engineering leaders.</p>
+      </div>
+      <div class="why-item reveal delay-1">
+        <div class="why-num">06</div>
+        <h4>Cost Optimized</h4>
+        <p>We engineer for material efficiency — optimized member sizes and connection designs reduce your fabrication cost.</p>
+      </div>
+      <div class="why-item reveal delay-2">
+        <div class="why-num">07</div>
+        <h4>End-to-End EPC</h4>
+        <p>From concept design to site commissioning — single-point accountability with full transparency throughout.</p>
+      </div>
+      <div class="why-item reveal delay-3">
+        <div class="why-num">08</div>
+        <h4>Field + Software Depth</h4>
+        <p>Our founders combine hands-on site experience with advanced software proficiency — a rare and valuable combination.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section-tag reveal">Our Work</div>
+    <h2 class="section-title reveal delay-1">Project <em>Portfolio</em></h2>
+    <div class="project-filters reveal delay-2">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="steel">Steel</button>
+      <button class="filter-btn" data-filter="epc">EPC</button>
+      <button class="filter-btn" data-filter="jjm">JJM</button>
+      <button class="filter-btn" data-filter="infrastructure">Infrastructure</button>
+      <button class="filter-btn" data-filter="industrial">Industrial</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+      <div class="project-card" data-cat="steel">
+        <div class="project-img" style="background:none">
+          <img src="https://images.unsplash.com/photo-1565008576549-57569a49371d?w=700&q=80&auto=format&fit=crop" alt="Steel frame industrial shed" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+          <div class="project-img-overlay"></div>
+          <span class="project-cat">Steel</span>
+        </div>
+        <div class="project-info">
+          <h4>Industrial Shed — Steel Frame</h4>
+          <p>Multi-span steel portal frame structure with mezzanine. Full Tekla model, shop drawings, and BOM delivered.</p>
+        </div>
+      </div>
+      <div class="project-card" data-cat="jjm">
+        <div class="project-img" style="background:none">
+          <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=700&q=80&auto=format&fit=crop" alt="Water infrastructure project" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+          <div class="project-img-overlay"></div>
+          <span class="project-cat">JJM</span>
+        </div>
+        <div class="project-info">
+          <h4>Jal Jeevan Mission — Water Tower</h4>
+          <p>Elevated steel water storage structure designed and executed under the JJM initiative in Uttar Pradesh.</p>
+        </div>
+      </div>
+      <div class="project-card" data-cat="epc">
+        <div class="project-img" style="background:none">
+          <img src="https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?w=700&q=80&auto=format&fit=crop" alt="Warehouse EPC construction" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+          <div class="project-img-overlay"></div>
+          <span class="project-cat">EPC</span>
+        </div>
+        <div class="project-info">
+          <h4>Warehouse Complex — EPC</h4>
+          <p>Complete EPC delivery of a 4,000 sqm warehouse — design, procurement, and construction supervision.</p>
+        </div>
+      </div>
+      <div class="project-card" data-cat="infrastructure">
+        <div class="project-img" style="background:none">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=700&q=80&auto=format&fit=crop" alt="Infrastructure bridge structure" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+          <div class="project-img-overlay"></div>
+          <span class="project-cat">Infrastructure</span>
+        </div>
+        <div class="project-info">
+          <h4>Footover Bridge — Structural Design</h4>
+          <p>STAAD.Pro analysis and fabrication detailing for a pedestrian steel bridge. Full IS 800 compliant design.</p>
+        </div>
+      </div>
+      <div class="project-card" data-cat="industrial">
+        <div class="project-img" style="background:none">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80&auto=format&fit=crop" alt="Industrial construction site" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+          <div class="project-img-overlay"></div>
+          <span class="project-cat">Industrial</span>
+        </div>
+        <div class="project-info">
+          <h4>Equipment Foundation — Industrial</h4>
+          <p>Heavy equipment concrete foundation design with dynamic load analysis and reinforcement detailing.</p>
+        </div>
+      </div>
+      <div class="project-card" data-cat="steel">
+        <div class="project-img" style="background:none">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80&auto=format&fit=crop" alt="Steel walkway structure" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+          <div class="project-img-overlay"></div>
+          <span class="project-cat">Steel</span>
+        </div>
+        <div class="project-info">
+          <h4>Multi-Level Walkway — Advance Steel</h4>
+          <p>Staircase and elevated walkway system modeled in Advance Steel with automated drawing generation.</p>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px" class="reveal">
+      <p style="font-size:14px;color:var(--steel);margin-bottom:20px">Project gallery images will be added soon. Placeholder cards shown above.</p>
+      <a href="#contact" class="btn btn-outline">Discuss Your Project</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ENGINEERING DRAWINGS ═══════════ -->
+<section id="drawings" class="section">
+  <div class="container">
+    <div class="section-tag reveal">Technical Documentation</div>
+    <h2 class="section-title reveal delay-1">Engineering <em>Drawings</em></h2>
+    <p class="section-sub reveal delay-2">A glimpse into the precision behind every project — shop drawings, connection details, and fabrication documentation prepared to IS 800 / AISC standards using Tekla Structures and Advance Steel.</p>
+    <div class="drawings-grid">
+      <div class="drawing-card reveal">
+        <div class="drawing-frame">
+          <span class="drawing-tag">Shop Drawing</span>
+          <img src="assets/drawings/column-shop-drawing-1021C1.jpg" alt="Column shop drawing 1021C1 with bill of material" />
+          <div class="drawing-overlay"><span><i class="fa-solid fa-magnifying-glass-plus"></i> View Detail</span></div>
+        </div>
+        <div class="drawing-info">
+          <h4><i class="fa-solid fa-file-lines"></i> Column Shop Drawing — 1021C1</h4>
+          <p>Elevation detailing for a fabricated column with base plate connections, splice details, and full bill of material for fabrication.</p>
+        </div>
+      </div>
+      <div class="drawing-card reveal delay-1">
+        <div class="drawing-frame">
+          <span class="drawing-tag">Detailing</span>
+          <img src="assets/drawings/stair-detailing-sheet-1.jpg" alt="Stair section and connection detailing sheet" />
+          <div class="drawing-overlay"><span><i class="fa-solid fa-magnifying-glass-plus"></i> View Detail</span></div>
+        </div>
+        <div class="drawing-info">
+          <h4><i class="fa-solid fa-file-lines"></i> Stair Detailing — Connections</h4>
+          <p>Multi-level stair section with stringer, tread, landing, and handrail connection details engineered for field installation.</p>
+        </div>
+      </div>
+      <div class="drawing-card reveal delay-2">
+        <div class="drawing-frame">
+          <span class="drawing-tag">Section</span>
+          <img src="assets/drawings/stair-detailing-sheet-2.jpg" alt="Stair section drawings across multiple floor levels" />
+          <div class="drawing-overlay"><span><i class="fa-solid fa-magnifying-glass-plus"></i> View Detail</span></div>
+        </div>
+        <div class="drawing-info">
+          <h4><i class="fa-solid fa-file-lines"></i> Multi-Floor Stair Sections</h4>
+          <p>Complete stair run sections across six floor levels, coordinated with structural elevations and mid-landing geometry.</p>
+        </div>
+      </div>
+      <div class="drawing-card reveal delay-3">
+        <div class="drawing-frame">
+          <span class="drawing-tag">Shop Drawing</span>
+          <img src="assets/drawings/beam-shop-drawing-1032B.jpg" alt="Beam shop drawings with bill of material" />
+          <div class="drawing-overlay"><span><i class="fa-solid fa-magnifying-glass-plus"></i> View Detail</span></div>
+        </div>
+        <div class="drawing-info">
+          <h4><i class="fa-solid fa-file-lines"></i> Beam Shop Drawings — 1032B</h4>
+          <p>Fabrication-ready beam elevations with end connections, bolt group layouts, and consolidated bill of material.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOUNDER ═══════════ -->
+<section id="founder" class="section">
+  <div class="container">
+    <div class="founder-inner">
+      <div class="founder-text reveal-left">
+        <div class="section-tag">Leadership</div>
+        <h2 class="founder-name">Sandeep Tyagi</h2>
+        <div class="founder-title">Founder & Structural Engineer · EPC Specialist</div>
+        <div class="gold-line"></div>
+        <p class="founder-bio">
+          With deep expertise in structural steel design and EPC project execution, Sandeep Tyagi established Shri Ganesh Enterprises with a vision to bring international-grade engineering precision to Indian construction. His hands-on field experience combined with mastery of Tekla Structures, Advance Steel, and STAAD.Pro makes him one of the most complete structural engineering practitioners in the region.
+        </p>
+        <p class="founder-bio" style="margin-top:16px">
+          He actively contributes to India's Jal Jeevan Mission and has delivered structural solutions for industrial, commercial, and infrastructure clients across Uttar Pradesh and beyond.
+        </p>
+        <div class="founder-specialties">
+          <span class="specialty-tag">Tekla Structures</span>
+          <span class="specialty-tag">Advance Steel</span>
+          <span class="specialty-tag">STAAD.Pro</span>
+          <span class="specialty-tag">EPC Management</span>
+          <span class="specialty-tag">IS Code Design</span>
+          <span class="specialty-tag">JJM Projects</span>
+        </div>
+        <div style="margin-top:36px;display:flex;gap:16px;flex-wrap:wrap">
+          <a href="mailto:shriganeshenterprises342@gmail.com" class="btn btn-gold">
+            <i class="fa fa-envelope"></i> Email Sandeep
+          </a>
+          <a href="tel:+918532013242" class="btn btn-outline">
+            <i class="fa fa-phone"></i> Call Now
+          </a>
+        </div>
+      </div>
+      <div class="founder-photo-wrap reveal-right">
+        <div class="founder-photo">
+          <img src="assets/founder/sandeep-tyagi.jpg" alt="Sandeep Tyagi, Founder of Shri Ganesh Enterprises" style="width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:4px;" />
+        </div>
+        <div class="founder-accent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PARALLAX BANNER ═══════════ -->
+<div style="
+  width:100%; height:340px;
+  background-image:
+    linear-gradient(rgba(10,10,10,0.62) 0%, rgba(10,10,10,0.72) 100%),
+    url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1800&q=80&auto=format&fit=crop');
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center; padding:40px 20px;
+">
+  <div>
+    <div style="font-family:var(--ff-display);font-size:clamp(28px,4vw,52px);font-weight:600;color:var(--white);line-height:1.2">
+      Structures Built on <em style="color:var(--gold);font-style:italic">Trust</em> &amp; Precision.
+    </div>
+    <div style="font-family:var(--ff-ui);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel-light);margin-top:16px">
+      Sardhana, Meerut · Uttar Pradesh · India
+    </div>
+    <a href="#contact" style="
+      display:inline-flex;align-items:center;gap:10px;margin-top:28px;
+      font-family:var(--ff-ui);font-size:12px;font-weight:600;
+      letter-spacing:.12em;text-transform:uppercase;
+      padding:13px 30px;border-radius:4px;
+      background:var(--gold);color:var(--black);
+    ">
+      <i class="fa fa-paper-plane"></i> Start a Project
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:60px">
+      <div class="section-tag reveal" style="justify-content:center">Client Words</div>
+      <h2 class="section-title reveal delay-1" style="text-align:center">What Clients <em>Say</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+          <i class="fa fa-star"></i><i class="fa fa-star"></i>
+        </div>
+        <p class="testimonial-text">
+          SGE's fabrication drawings were absolutely precise — our fabricators had zero queries during production. That's rare, and it saved us significant time on the shop floor.
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><i class="fa fa-user"></i></div>
+          <div>
+            <div class="testimonial-name">Client Testimonial</div>
+            <div class="testimonial-co">Steel Fabricator — Meerut</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal delay-2">
+        <div class="testimonial-stars">
+          <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+          <i class="fa fa-star"></i><i class="fa fa-star"></i>
+        </div>
+        <p class="testimonial-text">
+          The STAAD.Pro analysis and structural design for our warehouse was delivered ahead of schedule and fully IS-compliant. We will exclusively work with SGE going forward.
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><i class="fa fa-user"></i></div>
+          <div>
+            <div class="testimonial-name">Client Testimonial</div>
+            <div class="testimonial-co">Industrial Developer — UP</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal delay-4">
+        <div class="testimonial-stars">
+          <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+          <i class="fa fa-star"></i><i class="fa fa-star"></i>
+        </div>
+        <p class="testimonial-text">
+          SGE supported our JJM water tower project from design to execution. Their technical depth and commitment to the mission made them an outstanding partner.
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><i class="fa fa-user"></i></div>
+          <div>
+            <div class="testimonial-name">Client Testimonial</div>
+            <div class="testimonial-co">Government Contractor — UP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CLIENTS ═══════════ -->
+<section id="clients">
+  <div class="container">
+    <p class="clients-label">Trusted By Clients Across India — Logo Placeholders</p>
+    <div class="clients-row">
+      <div class="client-logo-ph">Client Logo</div>
+      <div class="client-logo-ph">Client Logo</div>
+      <div class="client-logo-ph">Client Logo</div>
+      <div class="client-logo-ph">Client Logo</div>
+      <div class="client-logo-ph">Client Logo</div>
+      <div class="client-logo-ph">Client Logo</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section id="faq" class="section">
+  <div class="container">
+    <div style="text-align:center;max-width:640px;margin:0 auto">
+      <div class="section-tag reveal" style="justify-content:center">FAQ</div>
+      <h2 class="section-title reveal delay-1" style="text-align:center">Common <em>Questions</em></h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <button class="faq-q">What software does SGE use for fabrication detailing?<i class="fa fa-chevron-down"></i></button>
+        <div class="faq-a">We use Tekla Structures and Autodesk Advance Steel — both industry-leading platforms — to produce 3D models and fully detailed, workshop-ready shop drawings with BOMs and NC files.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Are your structural designs IS code compliant?<i class="fa fa-chevron-down"></i></button>
+        <div class="faq-a">Yes. All our structural designs comply with relevant Indian Standards — including IS 800 (steel), IS 456 (concrete), IS 1893 (seismic), and other applicable codes — so they meet statutory approval requirements.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you take on EPC projects outside Meerut?<i class="fa fa-chevron-down"></i></button>
+        <div class="faq-a">Yes. While our base is in Sardhana, Meerut, we undertake EPC and consultancy projects across Uttar Pradesh and other states. Remote detailing and design work is available nationwide.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What is the typical turnaround for fabrication drawings?<i class="fa fa-chevron-down"></i></button>
+        <div class="faq-a">Turnaround depends on project scope. For standard portal-frame structures we typically deliver within 5–10 working days. Complex multi-storey structures may require 15–25 days. We discuss timelines before every project.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you support Jal Jeevan Mission projects?<i class="fa fa-chevron-down"></i></button>
+        <div class="faq-a">Absolutely. SGE actively supports India's Jal Jeevan Mission by designing and executing elevated water storage structures, pipelines, and related civil infrastructure as part of the government's clean drinking water initiative.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How can I request a quote?<i class="fa fa-chevron-down"></i></button>
+        <div class="faq-a">Use the contact form below, send an email to shriganeshenterprises342@gmail.com, or call/WhatsApp us on +91 85320 13242. We typically respond within 24 hours with a preliminary assessment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-info reveal-left">
+        <div class="section-tag">Get In Touch</div>
+        <h2>Start Your <em>Project</em> Today.</h2>
+        <p>
+          Whether you need fabrication drawings, a structural design, or full EPC delivery — we're ready to discuss your requirements and deliver with precision.
+        </p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa fa-user-tie"></i></div>
+            <div class="contact-item-text">
+              <div class="contact-item-label">Founder</div>
+              <div class="contact-item-val">Sandeep Tyagi</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa fa-envelope"></i></div>
+            <div class="contact-item-text">
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val">shriganeshenterprises342@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa fa-phone"></i></div>
+            <div class="contact-item-text">
+              <div class="contact-item-label">Phone</div>
+              <div class="contact-item-val">+91 85320 13242<br>+91 89794 63032</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa fa-location-dot"></i></div>
+            <div class="contact-item-text">
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-val">Sardhana, Meerut<br>Uttar Pradesh, India</div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a href="https://wa.me/918532013242" target="_blank" class="btn btn-gold">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+          <a href="tel:+918532013242" class="btn btn-outline">
+            <i class="fa fa-phone"></i> Call Now
+          </a>
+          <a href="mailto:shriganeshenterprises342@gmail.com" class="btn btn-outline">
+            <i class="fa fa-envelope"></i> Email
+          </a>
+        </div>
+        <div class="map-placeholder">
+          <i class="fa fa-map-location-dot" style="font-size:24px"></i>
+          <span>Google Maps — Sardhana, Meerut, UP</span>
+        </div>
+      </div>
+      <div class="contact-form reveal-right">
+        <div class="form-title">Send an Enquiry</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-name">Your Name</label>
+            <input type="text" id="f-name" placeholder="Full name" />
+          </div>
+          <div class="form-group">
+            <label for="f-company">Company</label>
+            <input type="text" id="f-company" placeholder="Organisation (optional)" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="f-phone">Phone</label>
+            <input type="tel" id="f-phone" placeholder="+91 XXXXX XXXXX" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="f-service">Service Required</label>
+          <select id="f-service">
+            <option value="">Select a service…</option>
+            <option>Structural Steel Design</option>
+            <option>Fabrication Detailing</option>
+            <option>Concrete Structure Design</option>
+            <option>Tekla Structures Modeling</option>
+            <option>Advance Steel Modeling</option>
+            <option>STAAD.Pro Analysis</option>
+            <option>EPC Project</option>
+            <option>Jal Jeevan Mission</option>
+            <option>Engineering Consultancy</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-msg">Project Details</label>
+          <textarea id="f-msg" placeholder="Describe your project, size, location, timeline…"></textarea>
+        </div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center" id="formSubmit">
+          <i class="fa fa-paper-plane"></i> Send Enquiry
+        </button>
+        <div id="formMsg" style="display:none;margin-top:16px;padding:14px 18px;border-radius:4px;font-size:14px;background:rgba(201,168,76,.12);border:1px solid var(--gold);color:var(--gold)">
+          ✓ Thank you! We'll respond within 24 hours.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-mark">SGE</div>
+          <div class="nav-logo-text">
+            <strong>Shri Ganesh Enterprises</strong>
+            <span>Est. 2020 · Meerut, India</span>
+          </div>
+        </div>
+        <p>
+          Delivering structural engineering excellence — from detailed shop drawings to complete EPC execution — with precision that performs on the workshop floor and in the field.
+        </p>
+        <div class="footer-social">
+          <a class="social-btn" href="#" aria-label="LinkedIn" title="LinkedIn Placeholder"><i class="fab fa-linkedin-in"></i></a>
+          <a class="social-btn" href="#" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a class="social-btn" href="mailto:shriganeshenterprises342@gmail.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Structural Steel Design</a></li>
+          <li><a href="#services">Fabrication Detailing</a></li>
+          <li><a href="#services">Tekla Modeling</a></li>
+          <li><a href="#services">STAAD.Pro Analysis</a></li>
+          <li><a href="#services">EPC Projects</a></li>
+          <li><a href="#services">Jal Jeevan Mission</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about-strip">About SGE</a></li>
+          <li><a href="#founder">Our Founder</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#technology">Technology</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+918532013242">+91 85320 13242</a></li>
+          <li><a href="tel:+918979463032">+91 89794 63032</a></li>
+          <li><a href="mailto:shriganeshenterprises342@gmail.com">Email Us</a></li>
+          <li><a href="https://wa.me/918532013242" target="_blank">WhatsApp</a></li>
+          <li><a href="#contact">Sardhana, Meerut, UP</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Shri Ganesh Enterprises (SGE). All rights reserved.</span>
+      <span>Designed with precision. Built for performance.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script>
+  /* ── Loader ── */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 1700);
+  });
+
+  /* ── Nav scroll ── */
+  const nav = document.getElementById('nav');
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    const s = window.scrollY;
+    nav.classList.toggle('scrolled', s > 60);
+    scrollTopBtn.classList.toggle('show', s > 300);
+  });
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+  /* ── Hamburger ── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link').forEach(l => {
+    l.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  /* ── Scroll reveal ── */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => obs.observe(el));
+
+  /* ── Counters ── */
+  function animateCounter(el, target, duration = 1600) {
+    let start = null;
+    const step = (ts) => {
+      if (!start) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(ease * target);
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    };
+    requestAnimationFrame(step);
+  }
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target, parseInt(e.target.dataset.target));
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+
+  /* ── Project filters ── */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.project-card').forEach(card => {
+        const show = f === 'all' || card.dataset.cat === f;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  /* ── FAQ ── */
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  /* ── Contact form ── */
+  document.getElementById('formSubmit').addEventListener('click', () => {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    if (!name || !email) {
+      alert('Please enter your name and email.');
+      return;
+    }
+    document.getElementById('formMsg').style.display = 'block';
+    document.getElementById('formSubmit').textContent = 'Sent ✓';
+    document.getElementById('formSubmit').disabled = true;
+  });
+</script>
+</body>
+</html>
